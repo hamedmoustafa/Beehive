@@ -44,6 +44,7 @@ export function SearchView() {
           {["All", "People", "Projects", "Resources"].map((f) => (
             <button
               className={filter === f ? "selected" : ""}
+              aria-pressed={filter === f}
               key={f}
               onClick={() => setFilter(f)}
             >

@@ -39,7 +39,7 @@ export default function ChatPage() {
             ) : messages.map((message) => (
               <div className="chat-exchange" key={message.id}>
                 <div className="chat-user-message">{message.text}</div>
-                <div className="chat-answer"><span className="chat-answer-mark kf-brand-mark" aria-hidden="true" /><div><strong>Expert Finder</strong><p>Here is a sample profile for this preview.</p><ExpertProfileCard /></div></div>
+                <div className="chat-answer"><span className="chat-answer-mark kf-brand-mark" aria-hidden="true" /><div><strong>Expert Finder</strong><p>Sample profile only — responses are not matched to your question.</p><ExpertProfileCard /></div></div>
               </div>
             ))}
           </div>
@@ -48,7 +48,7 @@ export default function ChatPage() {
             <textarea id="chat-query" value={query} onChange={(event) => setQuery(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); send(query); } }} placeholder="Ask about expertise or experience" rows={1} />
             <button type="submit" disabled={!query.trim()} aria-label="Send message"><ArrowUp size={19} aria-hidden="true" /></button>
           </form>
-          <p className="chat-footnote">Sample responses only. No messages are sent.</p>
+          <div className="chat-bottom"><p className="chat-footnote">Sample responses only. No messages are sent.</p>{messages.length > 0 && <button type="button" onClick={() => { setMessages([]); setQuery(""); }}>Start new chat</button>}</div>
         </section>
       ) : (
         <section className="card-conversation comparison-conversation" aria-label="Bot card preview">

@@ -37,12 +37,15 @@ it("shows a sample chat response and keeps both card previews available", async 
   render(<ChatPage />);
   await user.type(screen.getByLabelText("Ask Expert Finder"), "pricing{enter}");
   expect(screen.getByText("pricing")).toBeTruthy();
-  expect(screen.getByText("Here is a sample profile for this preview.")).toBeTruthy();
+  expect(screen.getByText(/responses are not matched to your question/)).toBeTruthy();
   expect(screen.getByText("Sarah Johnson")).toBeTruthy();
   await user.click(screen.getByRole("button", { name: "Project URLs" }));
   expect(screen.getByText("Share your project folders")).toBeTruthy();
   await user.click(screen.getByRole("button", { name: "Expertise cards" }));
   expect(screen.getByText("Can you help with this request?")).toBeTruthy();
+  await user.click(screen.getByRole("button", { name: "Chat", exact: true }));
+  await user.click(screen.getByRole("button", { name: "Start new chat" }));
+  expect(screen.getByText("Who are you looking for?")).toBeTruthy();
 });
 
 describe("project URL collection", () => {

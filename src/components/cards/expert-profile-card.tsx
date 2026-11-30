@@ -55,16 +55,16 @@ export function ExpertProfileCard() {
           {showEvidence ? "Hide example details" : "View example details"}
         </button>
       </div>
-      {showEvidence && (
-        <div className="profile-concept-details" id="profile-example-details">
+      <div className="profile-concept-details" id="profile-example-details" hidden={!showEvidence}>
+        {showEvidence && <>
           <strong>Illustrative profile details</strong>
           <p>
             Experience, project associations and a contact action would be
             confirmed with the product team. No profile or message is opened in
             this preview.
           </p>
-        </div>
-      )}
+        </>}
+      </div>
     </article>
   );
 }

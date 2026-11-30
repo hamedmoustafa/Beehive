@@ -43,14 +43,17 @@ export function ProjectUrlCard() {
       <div className="adaptive-card card-confirmation" role="status">
         <CheckCircle2 aria-hidden="true" />
         <div>
-          <h3>URLs ready for review</h3>
+          <h3>URL format check complete</h3>
           <p>
             Your{" "}
-            {scope === "root" ? "root folder URL" : "permitted folder URLs"}{" "}
-            passed the prototype check.
+            {scope === "root"
+              ? "root folder URL has"
+              : "permitted folder URLs have"}{" "}
+            a valid HTTPS format for this preview.
           </p>
           <p className="card-helper">
-            This preview does not send, save, or access the URLs.
+            This preview does not send, save, or access the URLs, and does not
+            check permissions.
           </p>
           <button
             className="kf-button outline"

@@ -45,6 +45,9 @@ describe("project URL collection", () => {
     expect(screen.getByRole("status").textContent).toMatch(
       /does not send, save, or access/,
     );
+    expect(screen.getByRole("status").textContent).toMatch(
+      /does not check permissions/,
+    );
     await user.click(screen.getByRole("button", { name: "Start again" }));
     expect(
       (screen.getByLabelText("Root folder URL") as HTMLInputElement).value,

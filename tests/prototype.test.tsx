@@ -120,6 +120,17 @@ describe("expertise card concepts", () => {
 });
 
 describe("experience management", () => {
+  it("provides focusable, named scroll regions for both experience tables", async () => {
+    const user = userEvent.setup();
+    render(<ExperiencePrototype />);
+    const allocation = screen.getByRole("region", { name: "Experience allocation table" });
+    expect(allocation.getAttribute("tabindex")).toBe("0");
+    expect(allocation.getAttribute("aria-describedby")).toBe("allocation-scroll-hint");
+    await user.click(screen.getByRole("button", { name: "Self-reported" }));
+    const entries = screen.getByRole("region", { name: "Self-reported experience table" });
+    expect(entries.getAttribute("tabindex")).toBe("0");
+    expect(entries.getAttribute("aria-describedby")).toBe("entries-scroll-hint");
+  });
   it("requires rebalancing, saves the allocation and reloads it from local storage", async () => {
     const user = userEvent.setup();
     const view = render(<ExperiencePrototype />);

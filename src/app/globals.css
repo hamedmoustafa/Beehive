@@ -1532,6 +1532,16 @@ body {
   background: #f3f3f3;
   border-radius: 10px;
 }
+.kf-table-scroll-hint {
+  display: none;
+  color: #595959;
+  font-size: 13px;
+  margin: 0 0 10px;
+}
+.kf-table-wrap:focus-visible {
+  outline: 2px solid #7823dc;
+  outline-offset: 2px;
+}
 .kf-table {
   width: 100%;
   border-collapse: collapse;
@@ -1921,6 +1931,9 @@ body {
   }
 }
 @media (max-width: 800px) {
+  .kf-table-scroll-hint {
+    display: block;
+  }
   .kf-header {
     padding: 0 20px;
     gap: 20px;

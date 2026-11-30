@@ -313,7 +313,10 @@ export function ExperiencePrototype() {
                 onChange={(e) => setQuery(e.target.value)}
               />
             </div>
-            <div className="kf-table-wrap">
+            <p className="kf-table-scroll-hint" id="allocation-scroll-hint">
+              Scroll the table horizontally to see target percentages and sources.
+            </p>
+            <div className="kf-table-wrap" role="region" aria-label="Experience allocation table" aria-describedby="allocation-scroll-hint" tabIndex={0}>
               <table className="kf-table">
                 <thead>
                   <tr>
@@ -483,7 +486,10 @@ export function ExperiencePrototype() {
                 + Add experience
               </button>
             </div>
-            <div className="kf-table-wrap">
+            <p className="kf-table-scroll-hint" id="entries-scroll-hint">
+              Scroll the table horizontally to edit years, category, dates, and remove entries.
+            </p>
+            <div className="kf-table-wrap" role="region" aria-label="Self-reported experience table" aria-describedby="entries-scroll-hint" tabIndex={0}>
               <table className="kf-table self-table">
                 <thead>
                   <tr>

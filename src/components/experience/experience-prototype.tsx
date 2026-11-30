@@ -15,6 +15,8 @@ import {
   ListChecks,
 } from "lucide-react";
 
+import { PrototypeDialog } from "@/components/experience/prototype-dialog";
+
 import {
   categories,
   clone,
@@ -54,17 +56,6 @@ export function ExperiencePrototype() {
       }
     } catch {}
   }, []);
-  useEffect(() => {
-    if (!source && !review) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setSource(null);
-        setReview(false);
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [source, review]);
   const rows = data.allocations[category];
   const pending = rows.filter((r) => r.target !== r.applied).length;
   const dirty = JSON.stringify(data) !== JSON.stringify(saved);
@@ -246,18 +237,16 @@ export function ExperiencePrototype() {
           accurate.
         </p>
       </div>
-      <div className="kf-tabs" role="tablist" aria-label="Experience type">
+      <div className="kf-tabs" role="group" aria-label="Experience type">
         <button
-          role="tab"
-          aria-selected={section === "reported"}
+          aria-pressed={section === "reported"}
           className={section === "reported" ? "active" : ""}
           onClick={() => switchSection("reported")}
         >
           Kearney-reported
         </button>
         <button
-          role="tab"
-          aria-selected={section === "self"}
+          aria-pressed={section === "self"}
           className={section === "self" ? "active" : ""}
           onClick={() => switchSection("self")}
         >
@@ -415,8 +404,8 @@ export function ExperiencePrototype() {
             <div className="kf-upload">
               <h3>Import experience from files (optional)</h3>
               <p>
-                Upload up to five files and review suggested experience before
-                adding it.
+                Choose up to five files and review a sample suggestion. Files
+                stay in this browser and are not uploaded.
               </p>
               <div className="kf-upload-layout">
                 <div
@@ -570,6 +559,7 @@ export function ExperiencePrototype() {
                       <td>
                         <button
                           className="kf-button primary"
+                          aria-label={`Remove ${entry.name || `experience entry ${i + 1}`}`}
                           onClick={() =>
                             setData((d) => ({
                               ...d,
@@ -623,7 +613,7 @@ export function ExperiencePrototype() {
           <p>
             {dirty
               ? "Save your updated experience"
-              : "Your changes are saved on this device."}
+              : "Saved changes stay on this device."}
           </p>
           <div className="kf-actions">
             <button
@@ -662,85 +652,72 @@ export function ExperiencePrototype() {
         </p>
       </div>
       {source && (
-        <div className="kf-modal-backdrop" onClick={() => setSource(null)}>
-          <div
-            className="kf-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="source-title"
-            onClick={(e) => e.stopPropagation()}
+        <PrototypeDialog
+          labelledBy="source-title"
+          onDismiss={() => setSource(null)}
+        >
+          <button
+            className="kf-close"
+            aria-label="Close"
+            onClick={() => setSource(null)}
           >
-            <button
-              className="kf-close"
-              aria-label="Close"
-              onClick={() => setSource(null)}
-            >
-              <X />
-            </button>
-            <h2 id="source-title">Experience sources</h2>
-            <p>
-              <strong>{source}</strong>
-            </p>
-            <p>
-              Sample source information for this prototype. Source systems and
-              documents are not connected.
-            </p>
-            <button
-              className="kf-button primary"
-              onClick={() => setSource(null)}
-            >
-              Done
-            </button>
-          </div>
-        </div>
+            <X />
+          </button>
+          <h2 id="source-title">Experience sources</h2>
+          <p>
+            <strong>{source}</strong>
+          </p>
+          <p>
+            Sample source information for this prototype. Source systems and
+            documents are not connected.
+          </p>
+          <button className="kf-button primary" onClick={() => setSource(null)}>
+            Done
+          </button>
+        </PrototypeDialog>
       )}
       {review && (
-        <div className="kf-modal-backdrop" onClick={() => setReview(false)}>
-          <div
-            className="kf-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="review-title"
-            onClick={(e) => e.stopPropagation()}
+        <PrototypeDialog
+          labelledBy="review-title"
+          onDismiss={() => setReview(false)}
+        >
+          <button
+            className="kf-close"
+            aria-label="Close"
+            onClick={() => setReview(false)}
           >
-            <button
-              className="kf-close"
-              aria-label="Close"
-              onClick={() => setReview(false)}
-            >
-              <X />
-            </button>
-            <h2 id="review-title">Review suggested experience</h2>
-            <p>
-              Document extraction is simulated. This is an example suggestion
-              and is not taken from your files.
-            </p>
-            <div className="kf-suggestion">
-              <div>
-                <strong>Commercial strategy</strong>
-                <p>Topic · 1 equivalent year</p>
-              </div>
-              <button
-                className="kf-button outline"
-                onClick={() => {
-                  addEntry("Commercial strategy");
-                  setReview(false);
-                  setNotice(
-                    "Sample suggestion added. Review and save your experience.",
-                  );
-                }}
-              >
-                Add to experience
-              </button>
+            <X />
+          </button>
+          <h2 id="review-title">Review suggested experience</h2>
+          <p>
+            Document extraction is simulated. This is an example suggestion and
+            is not taken from your files.
+          </p>
+          <div className="kf-suggestion">
+            <div>
+              <strong>Commercial strategy</strong>
+              <p>Topic · 1 equivalent year</p>
             </div>
             <button
-              className="kf-button primary"
-              onClick={() => setReview(false)}
+              className="kf-button outline"
+              onClick={() => {
+                addEntry("Commercial strategy");
+                setReview(false);
+                setNotice(
+                  "Sample suggestion added. Review and save your experience.",
+                );
+              }}
             >
-              Done
+              Add to experience
             </button>
           </div>
-        </div>
+          <button
+            className="kf-button primary"
+            onClick={() => setReview(false)}
+          >
+            Done
+          </button>
+        </PrototypeDialog>
       )}
     </div>
   );

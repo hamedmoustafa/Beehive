@@ -34,7 +34,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           ))}
         </nav>
         <div className="kf-user">
-          Signed in as <strong>Anne Gulick</strong>
+          Example profile <strong>Sample user</strong>
         </div>
       </header>
       <main className="kf-main">{children}</main>

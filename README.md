@@ -11,7 +11,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Run `npm run build` for a production build and `npm run lint` for linting.
+Open http://localhost:3000. Run `npm run build` for a production build, `npm run lint` for linting, and `npm test` for interaction and allocation checks.
 
 ## Structure
 
@@ -25,7 +25,7 @@ Open http://localhost:3000. Run `npm run build` for a production build and `npm 
 
 ## Prototype behavior
 
-The Chat and About content is provisional. Chat responses, source evidence, and document extraction are simulated. The application has no backend, authentication, AI, Microsoft Teams integration, or project ingestion. Experience changes are saved only in the current browser's local storage. Allocation and rebalancing behavior is an illustrative prototype rule, not an approved business rule.
+The Chat view contains three review concepts: project URL collection, an expert response card, and an expertise profile card. The expertise alternatives use fictional data and are not approved card specifications. About content is provisional. Chat responses, source evidence, and document extraction are simulated. The application has no backend, authentication, AI, Microsoft Teams integration, or project ingestion. Experience changes are saved only in the current browser's local storage. Allocation and rebalancing behavior is an illustrative prototype rule, not an approved business rule.
 
 ## GitHub Pages
 

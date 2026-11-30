@@ -1,0 +1,42 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Accessibility } from "lucide-react";
+import type { ReactNode } from "react";
+
+const tabs = [
+  { name: "Chat", href: "/chat" },
+  { name: "Experience", href: "/experience" },
+  { name: "About", href: "/about" },
+];
+export function AppShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  return (
+    <div className="kf-app">
+      <header className="kf-header">
+        <div className="kf-brand">
+          <span className="kf-brand-mark" aria-hidden="true">
+            <Accessibility size={24} />
+          </span>
+          <span>Kearney Expert Finder</span>
+        </div>
+        <nav className="kf-nav" aria-label="Expert Finder navigation">
+          {tabs.map((tab) => (
+            <Link
+              key={tab.href}
+              href={tab.href}
+              aria-current={pathname === tab.href ? "page" : undefined}
+              className={pathname === tab.href ? "active" : ""}
+            >
+              {tab.name}
+            </Link>
+          ))}
+        </nav>
+        <div className="kf-user">
+          Signed in as <strong>Anne Gulick</strong>
+        </div>
+      </header>
+      <main className="kf-main">{children}</main>
+    </div>
+  );
+}

@@ -1979,6 +1979,10 @@ body {
   .kf-drop {
     flex-wrap: wrap;
   }
+  .kf-drop > div {
+    flex: 1 1 calc(100% - 44px);
+    min-width: 0;
+  }
   .kf-drop .kf-button {
     margin-left: 44px;
   }

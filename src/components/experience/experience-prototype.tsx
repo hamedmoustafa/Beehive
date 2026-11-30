@@ -147,7 +147,10 @@ export function ExperiencePrototype() {
       setError("Rebalance pending target changes before saving.");
       return;
     }
-    if (section === "self") {
+    if (
+      section === "self" ||
+      JSON.stringify(data.entries) !== JSON.stringify(saved.entries)
+    ) {
       if (
         data.entries.some(
           (e) =>

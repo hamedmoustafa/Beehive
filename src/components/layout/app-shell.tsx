@@ -1,7 +1,6 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Accessibility } from "lucide-react";
 import type { ReactNode } from "react";
 
 const tabs = [
@@ -17,9 +16,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="kf-app">
       <header className="kf-header">
         <div className="kf-brand">
-          <span className="kf-brand-mark" aria-hidden="true">
-            <Accessibility size={24} />
-          </span>
+          <span className="kf-brand-mark" aria-hidden="true" />
           <span>Kearney Expert Finder</span>
         </div>
         <nav className="kf-nav" aria-label="Expert Finder navigation">

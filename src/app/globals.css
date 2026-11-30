@@ -1669,6 +1669,10 @@ body {
 }
 .footer-note {
   margin-top: 38px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #fff;
+  color: #5f5f5f;
 }
 .kf-upload {
   background: #f3f3f3;

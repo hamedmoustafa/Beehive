@@ -5,6 +5,7 @@ import { ProjectUrlCard } from "@/components/cards/project-url-card";
 import { ExpertRequestCard } from "@/components/cards/expert-request-card";
 import { ExpertProfileCard } from "@/components/cards/expert-profile-card";
 import { ExperiencePrototype } from "@/components/experience/experience-prototype";
+import ChatPage from "@/app/chat/page";
 
 beforeEach(() => {
   const values = new Map<string, string>();
@@ -29,6 +30,19 @@ beforeEach(() => {
 });
 afterEach(() => {
   cleanup();
+});
+
+it("shows a sample chat response and keeps both card previews available", async () => {
+  const user = userEvent.setup();
+  render(<ChatPage />);
+  await user.type(screen.getByLabelText("Ask Expert Finder"), "pricing{enter}");
+  expect(screen.getByText("pricing")).toBeTruthy();
+  expect(screen.getByText("Here is a sample profile for this preview.")).toBeTruthy();
+  expect(screen.getByText("Sarah Johnson")).toBeTruthy();
+  await user.click(screen.getByRole("button", { name: "Project URLs" }));
+  expect(screen.getByText("Share your project folders")).toBeTruthy();
+  await user.click(screen.getByRole("button", { name: "Expertise cards" }));
+  expect(screen.getByText("Can you help with this request?")).toBeTruthy();
 });
 
 describe("project URL collection", () => {

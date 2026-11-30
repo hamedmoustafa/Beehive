@@ -232,10 +232,7 @@ export function ExperiencePrototype() {
     <div className="kf-page">
       <div className="kf-title">
         <h1>Manage your Kearney experience</h1>
-        <p>
-          Help colleagues discover your expertise by keeping your profile
-          accurate.
-        </p>
+        <p>Keep your experience up to date.</p>
       </div>
       <div className="kf-tabs" role="group" aria-label="Experience type">
         <button
@@ -261,8 +258,7 @@ export function ExperiencePrototype() {
               Kearney-reported experience
             </h2>
             <p className="kf-intro">
-              Fine-tune your experience allocation. Update the target
-              percentages, then rebalance the other items.
+              Update target percentages, then rebalance the other items.
             </p>
             <div className="kf-categories">
               <div
@@ -401,8 +397,7 @@ export function ExperiencePrototype() {
               Manage your experience
             </h2>
             <p className="kf-intro">
-              Help colleagues discover your expertise by keeping your profile
-              accurate.
+              Add or update your experience.
             </p>
             <div className="kf-upload">
               <h3>Import experience from files (optional)</h3>

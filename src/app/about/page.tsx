@@ -6,8 +6,7 @@ export default function AboutPage() {
       <div className="kf-title">
         <h1>About Kearney Expert Finder</h1>
         <p>
-          Find the people and experience that can help you move your work
-          forward.
+          Find colleagues with the experience you need.
         </p>
       </div>
       <div className="kf-about-section">
@@ -16,9 +15,7 @@ export default function AboutPage() {
           Discover expertise across Kearney
         </h2>
         <p>
-          Expert Finder brings colleagues and their experience together in one
-          place. Keep your experience up to date so others can find the right
-          person for the right question.
+          Keep your experience up to date so colleagues can find you.
         </p>
         <Link className="kf-button primary" href="/experience">
           Manage your experience

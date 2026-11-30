@@ -1,28 +1,29 @@
 "use client";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { BriefcaseBusiness, UserRound } from "lucide-react";
+import Image from "next/image";
+import sampleExpert from "@/app/assets/sample-expert.png";
 
 /** An illustrative alternative to the response card, not a real person. */
 export function ExpertProfileCard() {
   const [showEvidence, setShowEvidence] = useState(false);
+  const id = useId();
   return (
     <article
       className="adaptive-card expert-profile-concept"
-      aria-labelledby="expert-profile-title"
+      aria-labelledby={`${id}-title`}
     >
       <div className="card-heading">
         <span className="card-icon" aria-hidden="true">
           <UserRound size={20} />
         </span>
         <div>
-          <h3 id="expert-profile-title">Expertise profile</h3>
+          <h3 id={`${id}-title`}>Expertise profile</h3>
           <p>Example expert for design review</p>
         </div>
       </div>
       <div className="profile-concept-person">
-        <span className="profile-concept-avatar" aria-hidden="true">
-          SJ
-        </span>
+        <Image className="profile-concept-avatar" src={sampleExpert} alt="" width={64} height={64} />
         <div>
           <strong>Sarah Johnson</strong>
           <p>Principal · Dubai</p>
@@ -49,13 +50,13 @@ export function ExpertProfileCard() {
           className="kf-button outline"
           type="button"
           aria-expanded={showEvidence}
-          aria-controls="profile-example-details"
+          aria-controls={`${id}-details`}
           onClick={() => setShowEvidence(!showEvidence)}
         >
           {showEvidence ? "Hide example details" : "View example details"}
         </button>
       </div>
-      <div className="profile-concept-details" id="profile-example-details" hidden={!showEvidence}>
+      <div className="profile-concept-details" id={`${id}-details`} hidden={!showEvidence}>
         {showEvidence && <>
           <strong>Illustrative profile details</strong>
           <p>

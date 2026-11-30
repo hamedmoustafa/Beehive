@@ -1,80 +1,61 @@
 "use client";
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
+import { ArrowUp, MessageSquareText, Link2, UsersRound } from "lucide-react";
 import { ProjectUrlCard } from "@/components/cards/project-url-card";
 import { ExpertRequestCard } from "@/components/cards/expert-request-card";
 import { ExpertProfileCard } from "@/components/cards/expert-profile-card";
+
+type Message = { id: number; text: string };
 export default function ChatPage() {
-  const [card, setCard] = useState<"project" | "expert">("project");
+  const [view, setView] = useState<"chat" | "project" | "expert">("chat");
+  const [query, setQuery] = useState("");
+  const [messages, setMessages] = useState<Message[]>([]);
+  function send(text: string) {
+    const value = text.trim();
+    if (!value) return;
+    setMessages((current) => [...current, { id: current.length, text: value }]);
+    setQuery("");
+  }
+  function submit(event: FormEvent<HTMLFormElement>) { event.preventDefault(); send(query); }
   return (
-    <div className="kf-page card-preview-page">
-      <div className="kf-title">
-        <h1>Chat</h1>
-        <p>Review the Teams bot card concepts.</p>
-      </div>
-      <p className="preview-disclaimer">
-        Design concepts with fictional content. No information is sent, saved,
-        or accessed.
-      </p>
-      <div
-        className="preview-switch"
-        role="group"
-        aria-label="Choose a card to preview"
-      >
-        <button
-          className={card === "project" ? "active" : ""}
-          aria-pressed={card === "project"}
-          onClick={() => setCard("project")}
-        >
-          Project URL collection
-        </button>
-        <button
-          className={card === "expert" ? "active" : ""}
-          aria-pressed={card === "expert"}
-          onClick={() => setCard("expert")}
-        >
-          Expertise card concepts
-        </button>
-      </div>
-      <section
-        className={`card-conversation ${card === "expert" ? "comparison-conversation" : ""}`}
-        aria-label="Bot card preview"
-      >
-        <div className="card-sender">
-          <span className="kf-chat-icon kf-bot-mark" aria-hidden="true" />
-          <div>
-            <strong>Kearney Expert Finder</strong>
-            <span>Bot preview</span>
-          </div>
-        </div>
-        {card === "project" ? (
-          <div className="card-frame">
-            <ProjectUrlCard />
-          </div>
-        ) : (
-          <div className="expert-concept-section">
-            <p className="concept-intro">
-              Two possible interpretations of the requested expertise card, for
-              discussion with the product team.
-            </p>
-            <div className="expert-concept-grid">
-              <section aria-labelledby="response-concept-title">
-                <div className="concept-label">
-                  <h2 id="response-concept-title">Expert response</h2>
-                  <p>For a colleague receiving a request</p>
+    <div className="kf-page chat-page">
+      <div className="chat-page-header"><div><h1>Expert Finder</h1><p>Find people and experience across Kearney.</p></div><span className="chat-demo-label">Prototype · sample data</span></div>
+      <nav className="chat-view-switch" aria-label="Chat views">
+        <button className={view === "chat" ? "active" : ""} aria-pressed={view === "chat"} onClick={() => setView("chat")}><MessageSquareText size={16} aria-hidden="true" /> Chat</button>
+        <button className={view === "project" ? "active" : ""} aria-pressed={view === "project"} onClick={() => setView("project")}><Link2 size={16} aria-hidden="true" /> Project URLs</button>
+        <button className={view === "expert" ? "active" : ""} aria-pressed={view === "expert"} onClick={() => setView("expert")}><UsersRound size={16} aria-hidden="true" /> Expertise cards</button>
+      </nav>
+      {view === "chat" ? (
+        <section className="chat-workspace" aria-label="Expert Finder conversation">
+          <div className="chat-thread" aria-live="polite">
+            {messages.length === 0 ? (
+              <div className="chat-welcome">
+                <span className="chat-welcome-mark kf-brand-mark" aria-hidden="true" />
+                <h2>Who are you looking for?</h2><p>Ask about a skill, industry, or project.</p>
+                <div className="chat-suggestions">
+                  {["Retail pricing in the Middle East", "Experts in transformation"].map((suggestion) => <button type="button" key={suggestion} onClick={() => send(suggestion)}>{suggestion} <span aria-hidden="true">↗</span></button>)}
                 </div>
-                <ExpertRequestCard />
-              </section>
-              <section aria-labelledby="profile-concept-title">
-                <div className="concept-label">
-                  <h2 id="profile-concept-title">Expert profile</h2>
-                  <p>For a colleague viewing a match</p>
-                </div>
-                <ExpertProfileCard />
-              </section>
-            </div>
+              </div>
+            ) : messages.map((message) => (
+              <div className="chat-exchange" key={message.id}>
+                <div className="chat-user-message">{message.text}</div>
+                <div className="chat-answer"><span className="chat-answer-mark kf-brand-mark" aria-hidden="true" /><div><strong>Expert Finder</strong><p>Here is a sample profile for this preview.</p><ExpertProfileCard /></div></div>
+              </div>
+            ))}
           </div>
-        )}
-      </section>
+          <form className="chat-composer" onSubmit={submit}>
+            <label className="sr-only" htmlFor="chat-query">Ask Expert Finder</label>
+            <textarea id="chat-query" value={query} onChange={(event) => setQuery(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); send(query); } }} placeholder="Ask about expertise or experience" rows={1} />
+            <button type="submit" disabled={!query.trim()} aria-label="Send message"><ArrowUp size={19} aria-hidden="true" /></button>
+          </form>
+          <p className="chat-footnote">Sample responses only. No messages are sent.</p>
+        </section>
+      ) : (
+        <section className="card-conversation comparison-conversation" aria-label="Bot card preview">
+          <div className="card-sender"><span className="kf-chat-icon kf-bot-mark" aria-hidden="true" /><div><strong>Kearney Expert Finder</strong><span>Bot card preview</span></div></div>
+          {view === "project" ? <ProjectUrlCard /> : <div className="expert-concept-grid"><section aria-label="Expert response"><div className="concept-label"><h2>Expert response</h2></div><ExpertRequestCard /></section><section aria-label="Expert profile"><div className="concept-label"><h2>Expert profile</h2></div><ExpertProfileCard /></section></div>}
+        </section>
+      )}
     </div>
   );
 }

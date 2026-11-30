@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+import { ExperiencePrototype } from "@/components/experience/experience-prototype";
 export default function Page() {
-  redirect("/experience");
+  return <ExperiencePrototype />;
 }

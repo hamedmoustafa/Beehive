@@ -11,6 +11,8 @@ const tabs = [
 ];
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const activePath =
+    pathname === "/" ? "/experience" : pathname.replace(/\/$/, "");
   return (
     <div className="kf-app">
       <header className="kf-header">
@@ -25,8 +27,8 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Link
               key={tab.href}
               href={tab.href}
-              aria-current={pathname === tab.href ? "page" : undefined}
-              className={pathname === tab.href ? "active" : ""}
+              aria-current={activePath === tab.href ? "page" : undefined}
+              className={activePath === tab.href ? "active" : ""}
             >
               {tab.name}
             </Link>

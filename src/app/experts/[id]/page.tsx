@@ -1,6 +1,9 @@
 import { notFound } from "next/navigation";
 import { experts } from "@/data/mock";
 import { ExpertProfileView } from "@/components/views/profile-view";
+export function generateStaticParams() {
+  return experts.map((expert) => ({ id: expert.id }));
+}
 export default async function ExpertPage({
   params,
 }: {

@@ -6,7 +6,14 @@ import {
   type ChangeEvent,
   type DragEvent,
 } from "react";
-import { AlertCircle, FileUp, X } from "lucide-react";
+import {
+  AlertCircle,
+  FileUp,
+  X,
+  BriefcaseBusiness,
+  UserRound,
+  ListChecks,
+} from "lucide-react";
 
 import {
   categories,
@@ -260,7 +267,10 @@ export function ExperiencePrototype() {
       <div className="kf-pane" key={section}>
         {section === "reported" ? (
           <>
-            <h2>Kearney-reported experience</h2>
+            <h2 className="kf-icon-heading">
+              <BriefcaseBusiness size={20} aria-hidden="true" />
+              Kearney-reported experience
+            </h2>
             <p className="kf-intro">
               Fine-tune your experience allocation. Update the target
               percentages, then rebalance the other items.
@@ -394,7 +404,10 @@ export function ExperiencePrototype() {
           </>
         ) : (
           <>
-            <h2>Manage your experience</h2>
+            <h2 className="kf-icon-heading">
+              <UserRound size={20} aria-hidden="true" />
+              Manage your experience
+            </h2>
             <p className="kf-intro">
               Help colleagues discover your expertise by keeping your profile
               accurate.
@@ -468,7 +481,10 @@ export function ExperiencePrototype() {
             </div>
             <div className="kf-section-head self-head">
               <div>
-                <h3>Your experience entries</h3>
+                <h3 className="kf-icon-heading">
+                  <ListChecks size={18} aria-hidden="true" />
+                  Your experience entries
+                </h3>
                 <p>
                   Dates are optional. Experience item, years and category are
                   required.

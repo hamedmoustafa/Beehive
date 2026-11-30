@@ -2,11 +2,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { MessageSquare, BriefcaseBusiness, CircleHelp } from "lucide-react";
 
 const tabs = [
-  { name: "Chat", href: "/chat" },
-  { name: "Experience", href: "/experience" },
-  { name: "About", href: "/about" },
+  { name: "Chat", href: "/chat", icon: MessageSquare },
+  { name: "Experience", href: "/experience", icon: BriefcaseBusiness },
+  { name: "About", href: "/about", icon: CircleHelp },
 ];
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -27,6 +28,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               aria-current={activePath === tab.href ? "page" : undefined}
               className={activePath === tab.href ? "active" : ""}
             >
+              <tab.icon size={17} strokeWidth={1.8} aria-hidden="true" />
               {tab.name}
             </Link>
           ))}

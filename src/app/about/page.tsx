@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { UsersRound } from "lucide-react";
 export default function AboutPage() {
   return (
     <div className="kf-page kf-about">
@@ -10,7 +11,10 @@ export default function AboutPage() {
         </p>
       </div>
       <div className="kf-about-section">
-        <h2>Discover expertise across Kearney</h2>
+        <h2 className="kf-icon-heading">
+          <UsersRound size={20} aria-hidden="true" />
+          Discover expertise across Kearney
+        </h2>
         <p>
           Expert Finder brings colleagues and their experience together in one
           place. Keep your experience up to date so others can find the right

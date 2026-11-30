@@ -36,9 +36,7 @@ export default function ChatPage() {
       </div>
       <section className="card-conversation" aria-label="Bot card preview">
         <div className="card-sender">
-          <span className="kf-chat-icon" aria-hidden="true">
-            K
-          </span>
+          <span className="kf-chat-icon kf-bot-mark" aria-hidden="true" />
           <div>
             <strong>Kearney Expert Finder</strong>
             <span>Bot preview</span>

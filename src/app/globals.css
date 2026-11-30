@@ -2439,3 +2439,144 @@ body {
     background: #fff;
   }
 }
+
+/* Full-canvas brand wave and restrained interaction details. */
+.kf-main {
+  overflow: clip;
+  min-height: calc(100dvh - 78px);
+}
+.kf-main::before,
+.kf-main::after {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  background-position: center center;
+  background-size: cover;
+  transform: none;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.55),
+    #000 50%,
+    rgba(0, 0, 0, 0.65)
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.55),
+    #000 50%,
+    rgba(0, 0, 0, 0.65)
+  );
+}
+.kf-main::before {
+  opacity: 0.18;
+  filter: blur(16px);
+  transform: scale(1.04);
+}
+.kf-main::after {
+  opacity: 0.3;
+}
+.kf-nav a {
+  gap: 8px;
+}
+.kf-nav a svg {
+  color: #787878;
+  transition: color 0.18s ease;
+}
+.kf-nav a.active svg,
+.kf-nav a:hover svg {
+  color: #7823dc;
+}
+.kf-icon-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.kf-icon-heading svg {
+  flex: none;
+  color: #7823dc;
+}
+.card-sender .kf-bot-mark {
+  display: grid;
+  flex: none;
+  background: #1e1e1e url("./assets/kearney-mark.ico") center / contain
+    no-repeat;
+  border-radius: 8px;
+}
+.bar span,
+.dashboard .bar span {
+  background: linear-gradient(to right, #ff99e2, #7823dc);
+}
+.kf-nav a.active::after,
+.kf-tabs button.active::after {
+  background: linear-gradient(to right, #ff99e2, #7823dc);
+}
+.kf-search:focus-visible,
+.kf-table input:focus-visible,
+.kf-table select:focus-visible,
+.card-url-row input:focus-visible,
+.card-comment textarea:focus-visible {
+  outline: 2px solid #7823dc;
+  outline-offset: 1px;
+  border-color: #7823dc;
+  box-shadow: 0 0 0 3px rgba(120, 35, 220, 0.08);
+}
+.kf-title h1 {
+  animation: kf-title-in 0.55s cubic-bezier(0.2, 0.65, 0.2, 1) both;
+}
+.kf-title p {
+  animation: kf-title-in 0.55s cubic-bezier(0.2, 0.65, 0.2, 1) 0.07s both;
+}
+@keyframes kf-title-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+@media (max-width: 800px) {
+  .kf-main {
+    min-height: calc(100dvh - 110px);
+  }
+  .kf-main::before,
+  .kf-main::after {
+    width: 100%;
+    height: 100dvh;
+  }
+  .kf-main::after {
+    opacity: 0.24;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kf-title h1,
+  .kf-title p {
+    animation: none;
+  }
+  .kf-nav a svg {
+    transition: none;
+  }
+}
+/* Keep the embedded tab header compact and input focus visible but quiet. */
+.kf-search:focus-visible,
+.kf-table input:focus-visible,
+.kf-table select:focus-visible,
+.card-url-row input:focus-visible,
+.card-comment textarea:focus-visible {
+  outline: 1px solid #7823dc;
+  outline-offset: 0;
+  border-color: #7823dc;
+  box-shadow: 0 0 0 1px rgba(120, 35, 220, 0.16);
+}
+@media (max-width: 1050px) {
+  .kf-header {
+    gap: 24px;
+  }
+  .kf-user {
+    display: none;
+  }
+}

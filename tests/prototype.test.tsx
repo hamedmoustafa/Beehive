@@ -37,8 +37,10 @@ it("shows a sample chat response and keeps both card previews available", async 
   render(<ChatPage />);
   await user.type(screen.getByLabelText("Ask Expert Finder"), "pricing{enter}");
   expect(screen.getByText("pricing")).toBeTruthy();
-  expect(screen.getByText(/responses are not matched to your question/)).toBeTruthy();
+  expect(screen.getByText(/these are not matched to your question/)).toBeTruthy();
   expect(screen.getByText("Sarah Johnson")).toBeTruthy();
+  await user.click(screen.getByRole("button", { name: "Request sample resume for Sarah Johnson" }));
+  expect(screen.getByRole("status").textContent).toMatch(/preview only/);
   await user.click(screen.getByRole("button", { name: "Project URLs" }));
   expect(screen.getByText("Share your project folders")).toBeTruthy();
   await user.click(screen.getByRole("button", { name: "Expertise cards" }));
@@ -109,9 +111,13 @@ describe("expertise card concepts", () => {
   it("requires a response and accepts an optional comment", async () => {
     const user = userEvent.setup();
     render(<ExpertRequestCard />);
+    expect(screen.getAllByRole("radio")).toHaveLength(4);
+    expect(screen.getByLabelText("I have expertise in this area, but with apologies, I am currently too busy")).toBeTruthy();
+    expect(screen.getByLabelText("I don't have expertise in this area, but know someone who can help - see comment below")).toBeTruthy();
+    expect(screen.getByLabelText("I don't have expertise in this area")).toBeTruthy();
     await user.click(screen.getByRole("button", { name: "Submit response" }));
     expect(screen.getByRole("alert").textContent).toMatch(/Select a response/);
-    await user.click(screen.getByLabelText("Yes, I can help"));
+    await user.click(screen.getByLabelText("Yes, I can help!"));
     await user.type(
       screen.getByLabelText(/Add a comment/),
       "Available next week",

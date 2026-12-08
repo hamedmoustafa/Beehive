@@ -61,7 +61,7 @@ export function ExpertRequestCard() {
       </div>
       <fieldset className="card-fieldset">
         <legend>Your response</legend>
-        {["Yes, I can help", "I may be able to help", "Not available"].map(
+        {["Yes, I can help!", "I have expertise in this area, but with apologies, I am currently too busy", "I don't have expertise in this area, but know someone who can help - see comment below", "I don't have expertise in this area"].map(
           (choice) => (
             <label className="card-radio" key={choice}>
               <input

@@ -4,6 +4,7 @@ import { ArrowUp, MessageSquareText, Link2, UsersRound } from "lucide-react";
 import { ProjectUrlCard } from "@/components/cards/project-url-card";
 import { ExpertRequestCard } from "@/components/cards/expert-request-card";
 import { ExpertProfileCard } from "@/components/cards/expert-profile-card";
+import { ExpertResults } from "@/components/cards/expert-results";
 
 type Message = { id: number; text: string };
 export default function ChatPage() {
@@ -39,7 +40,7 @@ export default function ChatPage() {
             ) : messages.map((message) => (
               <div className="chat-exchange" key={message.id}>
                 <div className="chat-user-message">{message.text}</div>
-                <div className="chat-answer"><span className="chat-answer-mark kf-brand-mark" aria-hidden="true" /><div><strong>Expert Finder</strong><p>Sample profile only — responses are not matched to your question.</p><ExpertProfileCard /></div></div>
+                <div className="chat-answer"><span className="chat-answer-mark kf-brand-mark" aria-hidden="true" /><div><strong>Expert Finder</strong><p>Sample results only — these are not matched to your question.</p><ExpertResults /></div></div>
               </div>
             ))}
           </div>

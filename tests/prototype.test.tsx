@@ -39,6 +39,9 @@ it("shows a sample chat response and keeps both card previews available", async 
   expect(screen.getByText("pricing")).toBeTruthy();
   expect(screen.getByText(/these are not matched to your question/)).toBeTruthy();
   expect(screen.getByText("Sarah Johnson")).toBeTruthy();
+  await user.click(screen.getByRole("button", { name: "Cards", exact: true }));
+  expect(screen.getByRole("button", { name: "Cards", exact: true }).getAttribute("aria-pressed")).toBe("true");
+  expect(screen.getByText("Ahmed Hassan")).toBeTruthy();
   await user.click(screen.getByRole("button", { name: "Request sample resume for Sarah Johnson" }));
   expect(screen.getByRole("status").textContent).toMatch(/preview only/);
   await user.click(screen.getByRole("button", { name: "Project URLs" }));

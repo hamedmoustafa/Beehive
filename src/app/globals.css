@@ -2788,6 +2788,20 @@ dialog.kf-modal::backdrop {
 .expert-results-list button:hover { border-color: #7823dc; background: #faf8fd; }
 .expert-results-footer, .expert-results-notice { margin: 0; padding: 12px 20px; color: #666; font-size: 12px; line-height: 1.5; }
 .expert-results-notice { color: #365e49; background: #eff7f2; }
+.result-layout-picker { display: flex; align-items: center; gap: 5px; padding: 12px 20px 0; }
+.result-layout-picker span { margin-right: auto; color: #666; font-size: 12px; }
+.result-layout-picker button { border: 1px solid transparent; border-radius: 6px; background: transparent; color: #595959; padding: 6px 10px; cursor: pointer; font-size: 12px; }
+.result-layout-picker button[aria-pressed="true"] { background: #f3ecfb; border-color: #e5d7f7; color: #6020b4; font-weight: 600; }
+.expert-results-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 14px 20px 20px; }
+.expert-results-grid li { position: relative; display: flex; flex-wrap: wrap; align-content: start; gap: 10px; min-width: 0; padding: 16px; border: 1px solid #e6e6e6; border-radius: 12px; background: #faf9fc; animation: result-card-enter 350ms ease-out both; animation-delay: calc(var(--card-index) * 60ms); transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
+.expert-results-grid li:hover { transform: translateY(-3px); border-color: #c8a5f0; box-shadow: 0 8px 20px #7823dc12; }
+.expert-results-grid li::before { position: absolute; right: 15px; top: 16px; }
+.expert-results-grid .expert-result-person { flex: 1 1 calc(100% - 50px); padding-right: 24px; }
+.expert-results-grid .expert-results-list button { margin-top: 2px; }
+.expert-results-grid li button { margin-top: 3px; }
+@keyframes result-card-enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 520px) { .expert-results-grid { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .expert-results-grid li { animation: none; transition: none; } .expert-results-grid li:hover { transform: none; } }
 .profile-concept-avatar { width: 64px; height: 64px; object-fit: cover; object-position: center; flex: none; }
 @media (max-width: 600px) {
   .chat-page-header { flex-direction: column; gap: 10px; }

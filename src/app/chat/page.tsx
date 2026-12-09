@@ -1,5 +1,5 @@
 "use client";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { ArrowUp, MessageSquareText, Link2, UsersRound } from "lucide-react";
 import { ProjectUrlCard } from "@/components/cards/project-url-card";
 import { ExpertRequestCard } from "@/components/cards/expert-request-card";
@@ -7,6 +7,14 @@ import { ExpertProfileCard } from "@/components/cards/expert-profile-card";
 import { ExpertResults } from "@/components/cards/expert-results";
 
 type Message = { id: number; text: string };
+function SampleReply() {
+  const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    const timer = window.setTimeout(() => setLoading(false), 1800);
+    return () => window.clearTimeout(timer);
+  }, []);
+  return <div className="chat-answer"><span className="chat-answer-mark kf-brand-mark" aria-hidden="true" /><div><strong>Expert Finder</strong>{loading ? <div className="chat-loading" role="status"><span className="chat-loading-dots" aria-hidden="true"><i /><i /><i /></span><span>Preparing sample results…</span></div> : <><p>Sample results only — these are not matched to your question.</p><ExpertResults /></>}</div></div>;
+}
 export default function ChatPage() {
   const [view, setView] = useState<"chat" | "project" | "expert">("chat");
   const [query, setQuery] = useState("");
@@ -40,7 +48,7 @@ export default function ChatPage() {
             ) : messages.map((message) => (
               <div className="chat-exchange" key={message.id}>
                 <div className="chat-user-message">{message.text}</div>
-                <div className="chat-answer"><span className="chat-answer-mark kf-brand-mark" aria-hidden="true" /><div><strong>Expert Finder</strong><p>Sample results only — these are not matched to your question.</p><ExpertResults /></div></div>
+                <SampleReply />
               </div>
             ))}
           </div>

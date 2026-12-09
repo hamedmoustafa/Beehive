@@ -63,7 +63,7 @@ export function ExpertRequestCard() {
         <legend>Your response</legend>
         {["Yes, I can help!", "I have expertise in this area, but with apologies, I am currently too busy", "I don't have expertise in this area, but know someone who can help - see comment below", "I don't have expertise in this area"].map(
           (choice) => (
-            <label className="card-radio" key={choice}>
+            <label className={`card-radio response-choice${response === choice ? " is-selected" : ""}`} key={choice}>
               <input
                 type="radio"
                 name="response"

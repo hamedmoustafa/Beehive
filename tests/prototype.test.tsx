@@ -37,7 +37,8 @@ it("shows a sample chat response and keeps both card previews available", async 
   render(<ChatPage />);
   await user.type(screen.getByLabelText("Ask Expert Finder"), "pricing{enter}");
   expect(screen.getByText("pricing")).toBeTruthy();
-  expect(screen.getByText(/these are not matched to your question/)).toBeTruthy();
+  expect(screen.getByRole("status").textContent).toMatch(/Preparing sample results/);
+  expect(await screen.findByText(/these are not matched to your question/, {}, { timeout: 4000 })).toBeTruthy();
   expect(screen.getByText("Sarah Johnson")).toBeTruthy();
   await user.click(screen.getByRole("button", { name: "Cards", exact: true }));
   expect(screen.getByRole("button", { name: "Cards", exact: true }).getAttribute("aria-pressed")).toBe("true");
